@@ -58,10 +58,10 @@
       "$fileManager" = "nautilus";
 
       exec-once = [
-        "dbus-update-activation-environment --systemd --all"
-        "systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
-        "sleep 1"
-        "systemctl --user restart xdg-desktop-portal xdg-desktop-portal-hyprland xdg-desktop-portal-gtk || true"
+        # "dbus-update-activation-environment --systemd --all"
+        # "systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
+        # "sleep 1"
+        # "systemctl --user restart xdg-desktop-portal xdg-desktop-portal-hyprland xdg-desktop-portal-gtk || true"
 
         "waybar"
         "mako"
