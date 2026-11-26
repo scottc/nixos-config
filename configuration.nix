@@ -120,6 +120,7 @@
     hyprpicker
     hyprpolkitagent
     hyprcursor
+    hyprsunset
 
     # Core utilities
     kitty

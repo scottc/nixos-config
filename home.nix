@@ -169,6 +169,10 @@
         "$mod, Print, exec, grimblast copy output"
         "$mod SHIFT, S, exec, grimblast copy area"
 
+        # Night light controls
+        "$mod, N, exec, hyprctl hyprsunset temperature 4000"   # Force night mode
+        "$mod SHIFT, N, exec, hyprctl hyprsunset identity"     # Back to normal
+
         # Media / brightness
         ", XF86AudioRaiseVolume, exec, wpctl set-volume -l 1.4 @DEFAULT_AUDIO_SINK@ 5%+"
         ", XF86AudioLowerVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
@@ -243,6 +247,34 @@
     };
   };
 
+  # ---------- Night Light (hyprsunset) ----------
+  services.hyprsunset = {
+    enable = true;
+    settings = {
+      max-gamma = 150;
+
+      profile = [
+        {
+          # Daytime – normal colours
+          time = "7:00";
+          identity = true;
+        }
+        {
+          # Evening – warmer
+          time = "19:30";
+          temperature = 4500;
+          gamma = 0.9;
+        }
+        {
+          # Late night – even warmer
+          time = "22:00";
+          temperature = 3800;
+          gamma = 0.85;
+        }
+      ];
+    };
+  };
+
   # ---------- Bar + Terminal ----------
   programs.waybar.enable = true;
   programs.kitty.enable = true;
@@ -254,7 +286,7 @@
     XDG_CURRENT_DESKTOP = "Hyprland";
     XDG_SESSION_TYPE = "wayland";
     XDG_SESSION_DESKTOP = "Hyprland";
-    EDITOR = "helix";
+    EDITOR = "zeditor";
     TERMINAL = "kitty";
   };
 
