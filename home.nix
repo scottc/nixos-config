@@ -20,7 +20,7 @@
 
     # Web Browsers
     pkgs.brave
-    # pkgs.ladybird
+    pkgs.ladybird
     # pkgs.servo
 
     # VCS ((Distributed) Version Control Systems)
@@ -57,7 +57,6 @@
 
     # Game Managers
     # pkgs.lutris
-    (pkgs.callPackage ./quiver-launcher.nix { })
 
     # Games
     # pkgs.space-cadet-pinball
