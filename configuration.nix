@@ -60,42 +60,16 @@
     variant = "";
   };
 
-  # Keep KDE Plasma as backup session
+  # Keep KDE Plasma as backup
   services.desktopManager.plasma6.enable = true;
 
-  # ---------- Login Manager (Hyprland-centric) ----------
-  services.greetd = {
+  # ---------- Login Manager ----------
+  services.displayManager.sddm = {
     enable = true;
-    settings = {
-      default_session = {
-        command = ''
-          ${pkgs.tuigreet}/bin/tuigreet \
-            --time \
-            --remember \
-            --remember-user-session \
-            --asterisks \
-            --user-menu \
-            --sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions \
-            --xsessions ${config.services.displayManager.sessionData.desktops}/share/xsessions \
-            --power-shutdown "systemctl poweroff" \
-            --power-reboot "systemctl reboot"
-        '';
-        user = "greeter";
-      };
-    };
+    wayland.enable = true;
   };
 
-  systemd.services.greetd.serviceConfig = {
-    Type = "idle";
-    StandardInput = "tty";
-    StandardOutput = "tty";
-    StandardError = "journal";
-    TTYReset = true;
-    TTYVHangup = true;
-    TTYVTDisallocate = true;
-  };
-
-  # Hyprland (main)
+  # Hyprland (recommended)
   programs.hyprland = {
     enable = true;
     withUWSM = true;
@@ -112,9 +86,10 @@
     pulse.enable = true;
   };
 
-  # ---------- Portals ----------
+  # ---------- Portals (idiomatic) ----------
   xdg.portal = {
     enable = true;
+    xdgOpenUsePortal = true;
     extraPortals = with pkgs; [
       xdg-desktop-portal-gtk
       xdg-desktop-portal-hyprland
@@ -126,21 +101,30 @@
     };
   };
 
-  # ---------- Important environment ----------
+  # ---------- Environment ----------
   environment.sessionVariables = {
     NIXOS_OZONE_WL = "1";
     MOZ_ENABLE_WAYLAND = "1";
+    XDG_CURRENT_DESKTOP = "Hyprland";
+    XDG_SESSION_TYPE = "wayland";
+    XDG_SESSION_DESKTOP = "Hyprland";
   };
 
-  # ---------- System packages ----------
+  # ---------- System packages (Hyprland ecosystem) ----------
   environment.systemPackages = with pkgs; [
-    kitty
-    wofi
-    waybar
-    mako
+    # Official Hyprland tools
+    hyprlauncher
     hyprpaper
+    hyprlock
+    hypridle
     hyprpicker
     hyprpolkitagent
+    hyprcursor
+
+    # Core utilities
+    kitty
+    waybar
+    mako
     grim
     slurp
     grimblast
@@ -149,10 +133,10 @@
     brightnessctl
     playerctl
     pavucontrol
-    nautilus
     networkmanagerapplet
     libnotify
-    tuigreet
+    nautilus
+    xdg-desktop-portal
   ];
 
   # ---------- Fonts ----------
@@ -190,6 +174,7 @@
 
   programs.dconf.enable = true;
   services.gnome.gnome-keyring.enable = true;
+  services.seatd.enable = true;
 
   system.stateVersion = "24.11";
 }

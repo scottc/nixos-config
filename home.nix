@@ -28,41 +28,40 @@
     inkscape
     blender
 
-    # Disk tools
+    # Tools
     kdePackages.filelight
+    btop
+    jq
+    unzip
+    ripgrep
+    fd
 
     # Editors
     lapce
     helix
     zed-editor
     vscodium
-
-    # Extra useful tools
-    btop
-    jq
-    unzip
-    ripgrep
-    fd
   ];
 
-  # ---------- Hyprland ----------
+  # ---------- Hyprland (idiomatic) ----------
   wayland.windowManager.hyprland = {
     enable = true;
-    package = null;          # use system package
+    package = null;
     portalPackage = null;
-    systemd.enable = false;  # required with UWSM
-    configType = "hyprlang"; # silence the warning (keep current style)
+    systemd.enable = false;          # required with UWSM
+    configType = "hyprlang";
 
     settings = {
       "$mod" = "SUPER";
       "$terminal" = "kitty";
-      "$menu" = "wofi --show drun";
+      "$menu" = "hyprlauncher";
       "$fileManager" = "nautilus";
 
       exec-once = [
         "waybar"
         "mako"
         "hyprpaper"
+        "hypridle"
         "wl-paste --type text --watch cliphist store"
         "wl-paste --type image --watch cliphist store"
         "nm-applet --indicator"
@@ -125,6 +124,7 @@
         "$mod, P, pseudo,"
         "$mod, J, togglesplit,"
         "$mod, F, fullscreen,"
+        "$mod, L, exec, hyprlock"
 
         # Focus
         "$mod, left, movefocus, l"
@@ -164,7 +164,7 @@
         "$mod, Print, exec, grimblast copy output"
         "$mod SHIFT, S, exec, grimblast copy area"
 
-        # Media / brightness (ThinkPad keys)
+        # Media / brightness
         ", XF86AudioRaiseVolume, exec, wpctl set-volume -l 1.4 @DEFAULT_AUDIO_SINK@ 5%+"
         ", XF86AudioLowerVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
         ", XF86AudioMute, exec, wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
@@ -179,7 +179,54 @@
     };
   };
 
-  # ---------- Supporting services ----------
+  # ---------- Polkit agent (proper way) ----------
+  systemd.user.services.hyprpolkitagent = {
+    Unit = {
+      Description = "Hyprland Polkit Authentication Agent";
+      PartOf = [ "graphical-session.target" ];
+      After = [ "graphical-session.target" ];
+    };
+    Service = {
+      Type = "simple";
+      ExecStart = "${pkgs.hyprpolkitagent}/libexec/hyprpolkitagent";
+      Restart = "on-failure";
+      RestartSec = 1;
+      TimeoutStopSec = 10;
+    };
+    Install = {
+      WantedBy = [ "graphical-session.target" ];
+    };
+  };
+
+  # ---------- Idle + Lock ----------
+  services.hypridle = {
+    enable = true;
+    settings = {
+      general = {
+        after_sleep_cmd = "hyprctl dispatch dpms on";
+        ignore_dbus_inhibit = false;
+        lock_cmd = "pidof hyprlock || hyprlock";
+      };
+      listener = [
+        {
+          timeout = 300;   # 5 min
+          on-timeout = "hyprlock";
+        }
+        {
+          timeout = 600;   # 10 min
+          on-timeout = "hyprctl dispatch dpms off";
+          on-resume = "hyprctl dispatch dpms on";
+        }
+      ];
+    };
+  };
+
+  programs.hyprlock = {
+    enable = true;
+    # You can customize later
+  };
+
+  # ---------- Notifications ----------
   services.mako = {
     enable = true;
     settings = {
@@ -191,6 +238,7 @@
     };
   };
 
+  # ---------- Bar + Terminal ----------
   programs.waybar.enable = true;
   programs.kitty.enable = true;
 
@@ -198,6 +246,9 @@
   home.sessionVariables = {
     NIXOS_OZONE_WL = "1";
     MOZ_ENABLE_WAYLAND = "1";
+    XDG_CURRENT_DESKTOP = "Hyprland";
+    XDG_SESSION_TYPE = "wayland";
+    XDG_SESSION_DESKTOP = "Hyprland";
     EDITOR = "helix";
     TERMINAL = "kitty";
   };
