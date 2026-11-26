@@ -4,125 +4,204 @@
   home.username = "anon";
   home.homeDirectory = "/home/anon";
 
-  nixpkgs = {
-    config = {
-      allowUnfree = true;
-      allowUnfreePredicate = (_: true);
+  nixpkgs.config = {
+    allowUnfree = true;
+    allowUnfreePredicate = (_: true);
+  };
+
+  # ---------- Packages ----------
+  home.packages = with pkgs; [
+    # Browsers
+    brave
+    ladybird
+
+    # Communication
+    kdePackages.konversation
+    telegram-desktop
+
+    # Media / Creative
+    obs-studio
+    mpv
+    lbry
+    libreoffice
+    gimp
+    inkscape
+    blender
+
+    # Disk tools
+    kdePackages.filelight
+
+    # Editors
+    lapce
+    helix
+    zed-editor
+    vscodium
+
+    # Extra useful tools
+    btop
+    jq
+    unzip
+    ripgrep
+    fd
+  ];
+
+  # ---------- Hyprland ----------
+  wayland.windowManager.hyprland = {
+    enable = true;
+    package = null;          # use system package
+    portalPackage = null;
+    systemd.enable = false;  # required with UWSM
+    configType = "hyprlang"; # silence the warning (keep current style)
+
+    settings = {
+      "$mod" = "SUPER";
+      "$terminal" = "kitty";
+      "$menu" = "wofi --show drun";
+      "$fileManager" = "nautilus";
+
+      exec-once = [
+        "waybar"
+        "mako"
+        "hyprpaper"
+        "wl-paste --type text --watch cliphist store"
+        "wl-paste --type image --watch cliphist store"
+        "nm-applet --indicator"
+        "blueman-applet"
+        "systemctl --user start hyprpolkitagent"
+      ];
+
+      general = {
+        gaps_in = 5;
+        gaps_out = 10;
+        border_size = 2;
+        "col.active_border" = "rgba(33ccffee) rgba(00ff99ee) 45deg";
+        "col.inactive_border" = "rgba(595959aa)";
+        layout = "dwindle";
+        resize_on_border = true;
+      };
+
+      decoration = {
+        rounding = 8;
+        blur = {
+          enabled = true;
+          size = 4;
+          passes = 2;
+        };
+        shadow = {
+          enabled = true;
+          range = 8;
+          render_power = 2;
+        };
+      };
+
+      animations = {
+        enabled = true;
+      };
+
+      input = {
+        kb_layout = "au";
+        follow_mouse = 1;
+        sensitivity = 0;
+        touchpad = {
+          natural_scroll = true;
+          disable_while_typing = true;
+        };
+      };
+
+      dwindle = {
+        pseudotile = true;
+        preserve_split = true;
+      };
+
+      # Keybinds
+      bind = [
+        # Core
+        "$mod, Return, exec, $terminal"
+        "$mod, Q, killactive,"
+        "$mod, M, exit,"
+        "$mod, E, exec, $fileManager"
+        "$mod, V, togglefloating,"
+        "$mod, R, exec, $menu"
+        "$mod, P, pseudo,"
+        "$mod, J, togglesplit,"
+        "$mod, F, fullscreen,"
+
+        # Focus
+        "$mod, left, movefocus, l"
+        "$mod, right, movefocus, r"
+        "$mod, up, movefocus, u"
+        "$mod, down, movefocus, d"
+        "$mod, H, movefocus, l"
+        "$mod, L, movefocus, r"
+        "$mod, K, movefocus, u"
+        "$mod, J, movefocus, d"
+
+        # Workspaces
+        "$mod, 1, workspace, 1"
+        "$mod, 2, workspace, 2"
+        "$mod, 3, workspace, 3"
+        "$mod, 4, workspace, 4"
+        "$mod, 5, workspace, 5"
+        "$mod, 6, workspace, 6"
+        "$mod, 7, workspace, 7"
+        "$mod, 8, workspace, 8"
+        "$mod, 9, workspace, 9"
+        "$mod, 0, workspace, 10"
+
+        "$mod SHIFT, 1, movetoworkspace, 1"
+        "$mod SHIFT, 2, movetoworkspace, 2"
+        "$mod SHIFT, 3, movetoworkspace, 3"
+        "$mod SHIFT, 4, movetoworkspace, 4"
+        "$mod SHIFT, 5, movetoworkspace, 5"
+        "$mod SHIFT, 6, movetoworkspace, 6"
+        "$mod SHIFT, 7, movetoworkspace, 7"
+        "$mod SHIFT, 8, movetoworkspace, 8"
+        "$mod SHIFT, 9, movetoworkspace, 9"
+        "$mod SHIFT, 0, movetoworkspace, 10"
+
+        # Screenshots
+        ", Print, exec, grimblast copy area"
+        "$mod, Print, exec, grimblast copy output"
+        "$mod SHIFT, S, exec, grimblast copy area"
+
+        # Media / brightness (ThinkPad keys)
+        ", XF86AudioRaiseVolume, exec, wpctl set-volume -l 1.4 @DEFAULT_AUDIO_SINK@ 5%+"
+        ", XF86AudioLowerVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+        ", XF86AudioMute, exec, wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+        ", XF86MonBrightnessUp, exec, brightnessctl set +5%"
+        ", XF86MonBrightnessDown, exec, brightnessctl set 5%-"
+      ];
+
+      bindm = [
+        "$mod, mouse:272, movewindow"
+        "$mod, mouse:273, resizewindow"
+      ];
     };
   };
 
-  home.packages = [
-    # App Launchers
-    # pkgs.wofi
+  # ---------- Supporting services ----------
+  services.mako = {
+    enable = true;
+    settings = {
+      default-timeout = 5000;
+      border-radius = 8;
+      background-color = "#1e1e2e";
+      text-color = "#cdd6f4";
+      border-color = "#89b4fa";
+    };
+  };
 
-    # File Managers
-    # pkgs.kdePackages.dolphin
+  programs.waybar.enable = true;
+  programs.kitty.enable = true;
 
-    # Web Browsers
-    pkgs.brave
-    pkgs.ladybird
-    # pkgs.servo
-
-    # VCS ((Distributed) Version Control Systems)
-    # pkgs.jujutsu # A Distributed VCS, frontend like git, but with multiple backends, like git.
-    # pkgs.gg-jj # a gui for jujutsu
-    # pkgs.git
-
-    # AI - Artifical Inteligence
-    # pkgs.lmstudio
-
-    # Social & Communications
-    # pkgs.hexchat # gtk2 based irc client
-    pkgs.kdePackages.konversation # kde irc client
-    pkgs.kdePackages.filelight # disk usage analyzer - Quickly visualize your disk space usage
-    pkgs.telegram-desktop
-    # pkgs.python313Packages.nomadnet # reticulum client
-    # pkgs.rns # reticulum service
-
-    # Screen Capture & streaming
-    pkgs.obs-studio
-
-    # Multimedia
-    pkgs.mpv
-    pkgs.lbry
-    # pkgs.yt-dlp # Maintained youtube-dl fork.
-
-    # Office Productivity Apps
-    pkgs.libreoffice
-
-    # Creative Productivity Apps
-    pkgs.gimp # raster graphics
-    pkgs.inkscape # vector graphics
-    pkgs.blender # 3d models
-
-    # Game Managers
-    # pkgs.lutris
-
-    # Games
-    # pkgs.space-cadet-pinball
-    # pkgs.superTuxKart
-    # pkgs.ringracers # Dr. Robotnik's ring racers aka sonic kart doom mod
-    # pkgs.srb2 # super robo blast 2 # aka sonic doom mod
-    # pkgs.pcsx2 # PS2 emulator
-
-    # pkgs.doomrunner # doom launcher, `which uzdoom` to locate the engine
-    # pkgs.freedoom # libre doom wads
-    # pkgs.uzdoom # doom engine
-    # pkgs.gzdoom # doom engine
-
-    #pkgs.gzdoom
-    # chocolate-doom
-    # crispy-doom
-    # prboom-plus
-
-    # pkgs.ut1999
-
-    # Shells
-    # pkgs.kitty
-
-    # Code editors
-    pkgs.lapce # Code editor
-    pkgs.helix # Code editor
-    pkgs.zed-editor # Code editor
-    pkgs.vscodium # Code editor
-
-    # Compilers - Zig... probably install this in a per nix develop environment, not per user.
-    # pkgs.zig # Zig Compiler
-    # pkgs.zls # Zig Language Server
-
-    # Install build tools and language servers via project specific flake,
-    # so we can have per project versions installed.
-    # then run "nix develop",
-    # then run the desired code editor from within the dev environment,
-    # which should detect the build tools and language server.
-    #
-    # TODO: enable a nix language server to help lint these nix files...
-    # pkgs.nil # nil (nix) Language Server
-  ];
-
-  # programs.steam = {
-    # enable = true;
-    # remotePlay.openFirewall = true; # Open ports in the firewall for Steam Remote Play
-    # dedicatedServer.openFirewall = true; # Open ports in the firewall for Source Dedicated Server
-    # localNetworkGameTransfers.openFirewall = true; # Open ports in the firewall for Steam Local Network Game Transfers
-  # };
-
+  # ---------- Session variables ----------
   home.sessionVariables = {
-
+    NIXOS_OZONE_WL = "1";
+    MOZ_ENABLE_WAYLAND = "1";
+    EDITOR = "helix";
+    TERMINAL = "kitty";
   };
 
-  home.file = {
-
-  };
-
-  home.stateVersion = "24.11"; # Please read the comment before changing.
-
+  home.stateVersion = "24.11";
   programs.home-manager.enable = true;
-
-
-  # programs.kitty.enable = true; # required for the default Hyprland config
-  # wayland.windowManager.hyprland.enable = true; # enable Hyprland
-
-  # Optional, hint Electron apps to use Wayland:
-  # home.sessionVariables.NIXOS_OZONE_WL = "1";
 }
