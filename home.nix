@@ -33,11 +33,11 @@
 
     # Tools
     kdePackages.filelight
-    btop
-    jq
-    unzip
-    ripgrep
-    fd
+    # btop
+    # jq
+    # unzip
+    # ripgrep
+    # fd
 
     # Editors
     lapce
