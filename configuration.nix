@@ -70,11 +70,11 @@
   };
 
   # Hyprland (recommended)
-  programs.hyprland = {
-    enable = true;
-    withUWSM = true;
-    xwayland.enable = true;
-  };
+  # programs.hyprland = {
+  #   enable = true;
+  #   withUWSM = true;
+  #   xwayland.enable = true;
+  # };
 
   # ---------- Audio ----------
   services.pulseaudio.enable = false;
@@ -87,68 +87,68 @@
   };
 
   # ---------- Portals (idiomatic) ----------
-  xdg.portal = {
-    enable = true;
-    xdgOpenUsePortal = true;
-    extraPortals = with pkgs; [
-      xdg-desktop-portal-gtk
-      xdg-desktop-portal-hyprland
-      kdePackages.xdg-desktop-portal-kde
-    ];
-    config = {
-      common.default = [ "gtk" ];
-      hyprland.default = [ "hyprland" "gtk" ];
-    };
-  };
+  # xdg.portal = {
+  #   enable = true;
+  #   xdgOpenUsePortal = true;
+  #   extraPortals = with pkgs; [
+  #     xdg-desktop-portal-gtk
+  #     xdg-desktop-portal-hyprland
+  #     kdePackages.xdg-desktop-portal-kde
+  #   ];
+  #   config = {
+  #     common.default = [ "gtk" ];
+  #     hyprland.default = [ "hyprland" "gtk" ];
+  #   };
+  # };
 
   # ---------- Environment ----------
-  environment.sessionVariables = {
-    NIXOS_OZONE_WL = "1";
-    MOZ_ENABLE_WAYLAND = "1";
-    XDG_CURRENT_DESKTOP = "Hyprland";
-    XDG_SESSION_TYPE = "wayland";
-    XDG_SESSION_DESKTOP = "Hyprland";
-  };
+  # environment.sessionVariables = {
+  #   NIXOS_OZONE_WL = "1";
+  #   MOZ_ENABLE_WAYLAND = "1";
+  #   XDG_CURRENT_DESKTOP = "Hyprland";
+  #   XDG_SESSION_TYPE = "wayland";
+  #   XDG_SESSION_DESKTOP = "Hyprland";
+  # };
 
   # ---------- System packages (Hyprland ecosystem) ----------
   environment.systemPackages = with pkgs; [
     # Official Hyprland tools
-    hyprlauncher
-    hyprpaper
-    hyprlock
-    hypridle
-    hyprpicker
-    hyprpolkitagent
-    hyprcursor
-    hyprsunset
+    # hyprlauncher
+    # hyprpaper
+    # hyprlock
+    # hypridle
+    # hyprpicker
+    # hyprpolkitagent
+    # hyprcursor
+    # hyprsunset
 
     # Core utilities
-    kitty
-    waybar
-    mako
-    grim
-    slurp
-    grimblast
-    wl-clipboard
-    cliphist
-    brightnessctl
-    playerctl
-    pavucontrol
-    networkmanagerapplet
-    libnotify
-    nautilus
-    xdg-desktop-portal
+    # kitty
+    # waybar
+    # mako
+    # grim
+    # slurp
+    # grimblast
+    # wl-clipboard
+    # cliphist
+    # brightnessctl
+    # playerctl
+    # pavucontrol
+    # networkmanagerapplet
+    # libnotify
+    # nautilus
+    # xdg-desktop-portal
   ];
 
   # ---------- Fonts ----------
-  fonts.packages = with pkgs; [
-    nerd-fonts.jetbrains-mono
-    nerd-fonts.fira-code
-    font-awesome
-    noto-fonts
-    noto-fonts-cjk-sans
-    noto-fonts-color-emoji
-  ];
+  # fonts.packages = with pkgs; [
+  #   nerd-fonts.jetbrains-mono
+  #   nerd-fonts.fira-code
+  #   font-awesome
+  #   noto-fonts
+  #   noto-fonts-cjk-sans
+  #   noto-fonts-color-emoji
+  # ];
 
   # ---------- Users ----------
   users.users.anon = {
@@ -164,7 +164,7 @@
   };
 
   # ---------- Other ----------
-  services.printing.enable = true;
+  #services.printing.enable = true;
   nixpkgs.config.allowUnfree = true;
 
   programs.steam.enable = true;
@@ -173,9 +173,9 @@
     lfs.enable = true;
   };
 
-  programs.dconf.enable = true;
-  services.gnome.gnome-keyring.enable = true;
-  services.seatd.enable = true;
+  # programs.dconf.enable = true;
+  # services.gnome.gnome-keyring.enable = true;
+  # services.seatd.enable = true;
 
   system.stateVersion = "24.11";
 }
