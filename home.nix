@@ -18,9 +18,10 @@
     ladybird
 
     # Communication
-    kdePackages.konversation
-    telegram-desktop
-    nomadnet
+    kdePackages.konversation # irc
+    telegram-desktop # telegram
+    # nomadnet # reticulum client
+    gossip
 
     # Media / Creative
     obs-studio
