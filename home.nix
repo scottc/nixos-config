@@ -10,7 +10,6 @@
   };
 
   programs.home-manager.enable = true;
-  services.rnsd.enable = true;
 
   # ---------- Packages ----------
   home.packages = with pkgs; [
