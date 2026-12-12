@@ -20,6 +20,7 @@
     # Communication
     kdePackages.konversation
     telegram-desktop
+    nomadnet
 
     # Media / Creative
     obs-studio
