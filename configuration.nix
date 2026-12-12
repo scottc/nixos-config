@@ -87,32 +87,32 @@
   };
 
   # reticulum
-#   services.rnsd = {
-#     enable = true;
-#
-#     settings = {
-#       reticulum = {
-#         enable_transport = false;
-#         share_instance = true;
-#       };
-#
-#       interfaces = {
-#         backyard_shed = {
-#           type = "TCPClientInterface";
-#           enabled = true;
-#           target_host = "rns.thebackyardshed.net";
-#           target_port = 4242;
-#         };
-#
-#         solarpunk = {
-#           type = "TCPClientInterface";
-#           enabled = true;
-#           target_host = "solarpunk.au";
-#           target_port = 4242;
-#         };
-#       };
-#     };
-#   };
+  services.rnsd = {
+    enable = true;
+
+    settings = {
+      reticulum = {
+        enable_transport = false;
+        share_instance = true;
+      };
+
+      interfaces = {
+        backyard_shed = {
+          type = "TCPClientInterface";
+          enabled = true;
+          target_host = "rns.thebackyardshed.net";
+          target_port = 4242;
+        };
+
+        solarpunk = {
+          type = "TCPClientInterface";
+          enabled = true;
+          target_host = "solarpunk.au";
+          target_port = 4242;
+        };
+      };
+    };
+  };
 
   # ---------- Portals (idiomatic) ----------
   # xdg.portal = {
