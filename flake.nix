@@ -4,7 +4,10 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
     # nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-24.11";
-    nixos-hardware.url = "github:NixOS/nixos-hardware/master";
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware/master";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     home-manager = {
       url = "github:nix-community/home-manager"; # unstable
       # url = "github:nix-community/home-manager/release-24.11";
@@ -40,7 +43,7 @@
       # system = "x86_64-linux";
       specialArgs = {
         inherit inputs system;
-        inherit (inputs) hermes-agent;
+        # inherit (inputs) hermes-agent;
       };
       modules = [
         # hermes-agent.nixosModules.default # temporary uninstalled.
