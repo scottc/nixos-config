@@ -20,7 +20,7 @@
     # Communication
     kdePackages.konversation # irc
     telegram-desktop # telegram
-    ratspeak # reticulum client
+    #ratspeak # reticulum client
     # nomadnet # reticulum client
     # gossip
 

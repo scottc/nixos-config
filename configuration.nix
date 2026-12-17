@@ -16,7 +16,8 @@
   nix.settings = {
     experimental-features = [ "nix-command" "flakes" ];
     connect-timeout = 30;
-    max-silent-time = 1200;
+    max-silent-time = 17200;
+    timeout = 17200;
   };
 
   systemd.services.nix-daemon.environment = {
